@@ -1,12 +1,569 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>My First Website</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Hardik Radadiya — Ph.D. scholar in Operations Research at SVNIT Surat. Multi-objective optimization, evolutionary algorithms, fuzzy–stochastic decision models, and data analytics." />
+  <meta name="author" content="Hardikkumar Radadiya" />
+  <title>Hardik Radadiya | Operations Research & Optimization</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📊</text></svg>" />
+  <style>
+    :root {
+      --bg: #0f1115;
+      --surface: #171a21;
+      --surface-2: #1e222b;
+      --text: #e6e8ee;
+      --muted: #9aa3b2;
+      --accent: #5eead4;
+      --accent-2: #7dd3fc;
+      --border: #262b36;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+                   Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .wrap { max-width: 800px; margin: 0 auto; padding: 0 24px; }
+
+    /* ---------- Header ---------- */
+    header {
+      border-bottom: 1px solid var(--border);
+      position: sticky; top: 0;
+      background: rgba(15, 17, 21, 0.85);
+      backdrop-filter: blur(8px);
+      z-index: 10;
+    }
+
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px 0;
+    }
+
+    .brand { font-weight: 700; letter-spacing: 0.3px; }
+
+    .nav-links { display: flex; gap: 22px; font-size: 0.95rem; }
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover { color: var(--accent); text-decoration: none; }
+
+    /* ---------- Hero ---------- */
+    .hero { padding: 80px 0 64px; }
+
+    .eyebrow {
+      color: var(--accent);
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 5vw, 3rem);
+      line-height: 1.12;
+      letter-spacing: -0.5px;
+      margin-bottom: 12px;
+    }
+
+    .pronouns {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 20px;
+    }
+
+    .lede {
+      font-size: 1.08rem;
+      color: var(--muted);
+      max-width: 62ch;
+      margin-bottom: 28px;
+    }
+
+    .lede strong { color: var(--text); font-weight: 600; }
+
+    .buttons { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    .btn {
+      display: inline-block;
+      padding: 11px 20px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      transition: all 0.18s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #06231f;
+      border-color: var(--accent);
+    }
+    .btn-primary:hover { filter: brightness(1.08); text-decoration: none; }
+
+    .btn-ghost { color: var(--text); }
+    .btn-ghost:hover { border-color: var(--accent); text-decoration: none; }
+
+    /* ---------- Highlights strip ---------- */
+    .highlights {
+      display: grid;
+      gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      margin-top: 40px;
+    }
+
+    .highlight {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+    }
+
+    .highlight .kicker {
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+    }
+
+    .highlight .value {
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    /* ---------- Sections ---------- */
+    section { padding: 56px 0; border-top: 1px solid var(--border); }
+
+    h2 {
+      font-size: 1.35rem;
+      margin-bottom: 24px;
+      letter-spacing: -0.2px;
+    }
+
+    /* ---------- About ---------- */
+    .about-text p {
+      color: var(--muted);
+      max-width: 68ch;
+      margin-bottom: 14px;
+    }
+    .about-text p:last-child { margin-bottom: 0; }
+    .about-text strong { color: var(--text); }
+
+    /* ---------- Cards ---------- */
+    .grid {
+      display: grid;
+      gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      transition: border-color 0.18s ease, transform 0.18s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .card h3 { font-size: 1.02rem; margin-bottom: 8px; }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.93rem;
+      flex-grow: 1;
+    }
+
+    .card .tags { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 6px; }
+
+    .tag {
+      font-size: 0.73rem;
+      color: var(--accent);
+      background: rgba(94, 234, 212, 0.08);
+      border: 1px solid rgba(94, 234, 212, 0.22);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .card .links {
+      margin-top: 14px;
+      display: flex;
+      gap: 14px;
+      font-size: 0.88rem;
+    }
+
+    /* ---------- Publications ---------- */
+    .pub-list { list-style: none; display: flex; flex-direction: column; gap: 18px; }
+
+    .pub {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 10px;
+      padding: 18px 20px;
+    }
+
+    .pub .title { font-weight: 600; margin-bottom: 4px; }
+    .pub .authors { color: var(--muted); font-size: 0.9rem; margin-bottom: 4px; }
+    .pub .venue { color: var(--muted); font-size: 0.86rem; font-style: italic; }
+    .pub .links { margin-top: 10px; display: flex; gap: 14px; font-size: 0.88rem; }
+
+    /* ---------- Contact ---------- */
+    .contact-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .contact-list li { display: flex; gap: 12px; align-items: baseline; font-size: 0.97rem; }
+
+    .contact-list .label {
+      color: var(--muted);
+      min-width: 100px;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+
+    /* ---------- Footer ---------- */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 0 48px;
+      color: var(--muted);
+      font-size: 0.88rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    @media (max-width: 520px) {
+      .nav-links { display: none; }
+      .hero { padding: 56px 0 44px; }
+    }
+  </style>
 </head>
 <body>
-  <h1>Hello, world!</h1>
-  <p>This is my new website, hosted for free.</p>
+
+  <!-- ============ HEADER ============ -->
+  <header>
+    <div class="wrap nav">
+      <div class="brand">Hardik Radadiya</div>
+      <nav class="nav-links">
+        <a href="#about">About</a>
+        <a href="#research">Research</a>
+        <a href="#projects">Projects</a>
+        <a href="#publications">Publications</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" style="border-top: none;">
+      <div class="eyebrow">Operations Research · Optimization · Data Analytics</div>
+      <h1>Hardikkumar Radadiya</h1>
+      <p class="pronouns">He/Him · Surat, Gujarat, India</p>
+      <p class="lede">
+        Ph.D. scholar in <strong>Operations Research</strong> at
+        <strong>Sardar Vallabhbhai National Institute of Technology, Surat</strong>,
+        working on multi-objective optimization under uncertainty. I design
+        fuzzy–stochastic transportation models and benchmark evolutionary
+        algorithms (NSGA-III, NSGA-II, NSDE-R, PSO) for real-world logistics
+        and supply-chain problems. Passionate about data analytics and always
+        eager to learn and grow.
+      </p>
+      <div class="buttons">
+        <a class="btn btn-primary" href="#projects">View my work</a>
+        <a class="btn btn-ghost" href="mailto:radadiyah45@gmail.com">Get in touch</a>
+      </div>
+
+      <div class="highlights">
+        <div class="highlight">
+          <div class="kicker">CSIR-NET / JRF</div>
+          <div class="value">AIR 62</div>
+        </div>
+        <div class="highlight">
+          <div class="kicker">Ph.D. Focus</div>
+          <div class="value">Operations Research</div>
+        </div>
+        <div class="highlight">
+          <div class="kicker">Institute</div>
+          <div class="value">SVNIT Surat</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section id="about">
+      <h2>About</h2>
+      <div class="about-text">
+        <p>
+          I'm an aspiring research scholar currently pursuing a Ph.D. in
+          Operations Research at SVNIT Surat. I qualified for <strong>CSIR-NET / JRF
+          with All India Rank 62</strong>, and my research sits at the intersection
+          of multi-objective optimization, fuzzy and stochastic decision models,
+          and metaheuristic algorithm design.
+        </p>
+        <p>
+          My work focuses on making optimization models more realistic — treating
+          supply, demand, capacity, and cost as uncertain rather than fixed, and
+          using evolutionary algorithms to find high-quality trade-offs across
+          competing objectives like cost, emissions, labour time, and risk.
+        </p>
+        <p>
+          Outside of research, I enjoy data analytics, exploring new tools for
+          scientific computing, and collaborating on problems that connect theory
+          to practice.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============ RESEARCH INTERESTS ============ -->
+    <section id="research">
+      <h2>Research Interests</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>Multi-Objective Optimization</h3>
+          <p>
+            Designing Pareto-based metaheuristics for problems with three or more
+            conflicting objectives.
+          </p>
+          <div class="tags">
+            <span class="tag">NSGA-III</span>
+            <span class="tag">NSGA-II</span>
+            <span class="tag">PSO</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3>Fuzzy &amp; Stochastic Modelling</h3>
+          <p>
+            Modelling uncertainty in supply chains with intuitionistic trapezoidal
+            fuzzy numbers and probabilistic constraints.
+          </p>
+          <div class="tags">
+            <span class="tag">Fuzzy Logic</span>
+            <span class="tag">Stochastic</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3>Transportation &amp; Logistics</h3>
+          <p>
+            Two-stage network design, facility location, and sustainable freight
+            with carbon-emission objectives.
+          </p>
+          <div class="tags">
+            <span class="tag">Logistics</span>
+            <span class="tag">k-medoid</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3>Data Analytics</h3>
+          <p>
+            Applying statistical and machine-learning tools to operational and
+            decision-support problems.
+          </p>
+          <div class="tags">
+            <span class="tag">Python</span>
+            <span class="tag">Pandas</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ PROJECTS ============ -->
+    <section id="projects">
+      <h2>Selected Projects</h2>
+      <div class="grid">
+
+        <article class="card">
+          <h3>2S5DFSMOTP — Two-Stage Fuzzy Stochastic Transportation</h3>
+          <p>
+            A two-stage, five-dimensional fuzzy–stochastic multi-objective
+            transportation model minimizing cost, carbon emissions, labour time,
+            and damage risk. Warehouse locations optimized with k-medoid; flow
+            optimized with NSGA-III and benchmarked against NSGA-II, NSDE-R, PSO,
+            and AL-NSGA-III.
+          </p>
+          <div class="tags">
+            <span class="tag">Python</span>
+            <span class="tag">NSGA-III</span>
+            <span class="tag">Fuzzy</span>
+            <span class="tag">Logistics</span>
+          </div>
+          <div class="links">
+            <a href="#">Preprint</a>
+            <a href="#">Code</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3>NSGA-III vs. State-of-the-Art — Benchmark Study</h3>
+          <p>
+            Comparative evaluation of five evolutionary multi-objective
+            algorithms on a real cement-transportation case study. NSGA-III
+            achieved the lowest average computational time (575 s) among all
+            tested methods.
+          </p>
+          <div class="tags">
+            <span class="tag">Benchmarking</span>
+            <span class="tag">NSDE-R</span>
+            <span class="tag">PSO</span>
+          </div>
+          <div class="links">
+            <a href="https://github.com/Hardik-u" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3>Sensitivity Analysis of Warehouse Location</h3>
+          <p>
+            Systematic study of how decision-maker preference weights on supply
+            and demand centres shift optimal warehouse placements, and how
+            capacity and demand variation affect transportation flow.
+          </p>
+          <div class="tags">
+            <span class="tag">Sensitivity</span>
+            <span class="tag">k-medoid</span>
+            <span class="tag">Optimization</span>
+          </div>
+          <div class="links">
+            <a href="#">Report</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3>Data Analytics Playground</h3>
+          <p>
+            A collection of exploratory notebooks on operational datasets —
+            demand forecasting, distribution analysis, and visualisation of
+            supply-chain KPIs.
+          </p>
+          <div class="tags">
+            <span class="tag">Pandas</span>
+            <span class="tag">Matplotlib</span>
+            <span class="tag">Jupyter</span>
+          </div>
+          <div class="links">
+            <a href="https://github.com/Hardik-u" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ============ PUBLICATIONS ============ -->
+    <section id="publications">
+      <h2>Publications &amp; Manuscripts</h2>
+      <ul class="pub-list">
+
+        <li class="pub">
+          <div class="title">
+            Two-Stage 5-Dimensional Fuzzy Stochastic Multi-objective
+            Transportation Problem and its Solution by Evolutionary Algorithms
+          </div>
+          <div class="authors">
+            Hardikkumar Radadiya, Jayesh M. Dhodiya
+          </div>
+          <div class="venue">
+            Manuscript (under review), 2025
+          </div>
+          <div class="links">
+            <a href="#">PDF</a>
+            <a href="#">Abstract</a>
+          </div>
+        </li>
+
+        <li class="pub">
+          <div class="title">
+            Comparative Study of NSGA-III, NSGA-II, NSDE-R, PSO and AL-NSGA-III
+            on a Fuzzy Stochastic Transportation Problem
+          </div>
+          <div class="authors">
+            Hardikkumar Radadiya, Jayesh M. Dhodiya
+          </div>
+          <div class="venue">
+            Conference / Working paper
+          </div>
+          <div class="links">
+            <a href="#">PDF</a>
+          </div>
+        </li>
+
+      </ul>
+      <p style="margin-top: 20px; color: var(--muted); font-size: 0.9rem;">
+        See my
+        <a href="https://scholar.google.com/citations?user=5mC5uQQAAAAJ"
+           target="_blank" rel="noopener">Google Scholar profile</a>
+        for the full list.
+      </p>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section id="contact">
+      <h2>Contact</h2>
+      <ul class="contact-list">
+        <li>
+          <span class="label">Email</span>
+          <a href="mailto:radadiyah45@gmail.com">radadiyah45@gmail.com</a>
+        </li>
+        <li>
+          <span class="label">GitHub</span>
+          <a href="https://github.com/Hardik-u" target="_blank" rel="noopener">
+            github.com/Hardik-u
+          </a>
+        </li>
+        <li>
+          <span class="label">Scholar</span>
+          <a href="https://scholar.google.com/citations?user=5mC5uQQAAAAJ"
+             target="_blank" rel="noopener">
+            Google Scholar profile
+          </a>
+        </li>
+        <li>
+          <span class="label">LinkedIn</span>
+          <a href="https://www.linkedin.com/in/hardik-radadiya-4a434a23a"
+             target="_blank" rel="noopener">
+            linkedin.com/in/hardik-radadiya-4a434a23a
+          </a>
+        </li>
+        <li>
+          <span class="label">Affiliation</span>
+          <span>Department of Mathematics, SVNIT Surat, Gujarat, India</span>
+        </li>
+      </ul>
+    </section>
+
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="wrap">
+    <span>© <span id="year"></span> Hardikkumar Radadiya. All rights reserved.</span>
+    <span>Built with plain HTML &amp; CSS.</span>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+
 </body>
 </html>
